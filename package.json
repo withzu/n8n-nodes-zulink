@@ -1,6 +1,6 @@
 {
   "name": "n8n-nodes-zulink",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "n8n community node for Zulink: create branded short links, connect domains and read cookieless link analytics in your workflows.",
   "license": "MIT",
   "homepage": "https://zulink.co",

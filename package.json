@@ -1,0 +1,67 @@
+{
+  "name": "n8n-nodes-zulink",
+  "version": "0.1.0",
+  "description": "n8n community node for Zulink: create branded short links, connect domains and read cookieless link analytics in your workflows.",
+  "license": "MIT",
+  "homepage": "https://zulink.co",
+  "author": {
+    "name": "The Zu Company",
+    "email": "support@zulink.co",
+    "url": "https://thezucompany.com"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/withzu/n8n-nodes-zulink.git"
+  },
+  "bugs": {
+    "url": "https://github.com/withzu/n8n-nodes-zulink/issues"
+  },
+  "keywords": [
+    "n8n-community-node-package",
+    "n8n",
+    "zulink",
+    "url shortener",
+    "link shortener",
+    "short links",
+    "link analytics"
+  ],
+  "engines": {
+    "node": ">=20.19"
+  },
+  "scripts": {
+    "build": "n8n-node build",
+    "dev": "n8n-node dev",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "lint": "n8n-node lint",
+    "release": "n8n-node release",
+    "prepublishOnly": "n8n-node prerelease",
+    "test": "node --test \"tests/*.test.mjs\""
+  },
+  "files": [
+    "dist"
+  ],
+  "n8n": {
+    "n8nNodesApiVersion": 1,
+    "strict": true,
+    "credentials": [
+      "dist/credentials/ZulinkApi.credentials.js"
+    ],
+    "nodes": [
+      "dist/nodes/Zulink/Zulink.node.js"
+    ]
+  },
+  "devDependencies": {
+    "@n8n/node-cli": "1.7.4",
+    "eslint": "9.39.5",
+    "n8n-workflow": "3.7.3",
+    "prettier": "3.10.3",
+    "release-it": "21.3.0",
+    "typescript": "5.9.3",
+    "zulink": "0.1.2"
+  },
+  "peerDependencies": {
+    "n8n-workflow": "*"
+  },
+  "packageManager": "pnpm@12.30.1"
+}

@@ -1,0 +1,6 @@
+dist
+node_modules
+pnpm-lock.yaml
+CHANGELOG.md
+# n8n strict mode compares this file with its default.
+eslint.config.mjs

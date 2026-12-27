@@ -1,0 +1,59 @@
+# Publishes the package to npm with a provenance statement on every version
+# tag. n8n only verifies community nodes that were published this way.
+#
+# Release: run `pnpm run release` on main. It lints, builds, asks for the new
+# version, then commits, tags and pushes, which starts this workflow.
+#
+# First release: npm trusted publishing needs a package that already exists.
+# Set the repository secret NPM_TOKEN once, push the tag 0.1.0, then add the
+# trusted publisher on npmjs.com (withzu, n8n-nodes-zulink, publish.yml) and
+# delete the secret and the token.
+
+name: Publish
+
+on:
+  push:
+    tags: ["*.*.*"]
+
+permissions:
+  contents: read
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+
+    permissions:
+      contents: read
+      # Signs the provenance statement and signs in to npm.
+      id-token: write
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v6
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v6
+        with:
+          node-version: "lts/*"
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Check that the tag matches the package version
+        run: test "$GITHUB_REF_NAME" = "$(node -p "require('./package.json').version")"
+
+      - name: Test
+        run: pnpm run format:check && pnpm run build && pnpm test
+
+      - name: Lint, build and publish
+        run: |
+          if [ -n "$NPM_TOKEN" ]; then
+            npm config set //registry.npmjs.org/:_authToken "$NPM_TOKEN"
+          fi
+          pnpm run release
+        env:
+          NPM_TOKEN: ${{ secrets.NPM_TOKEN }}

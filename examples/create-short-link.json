@@ -1,0 +1,71 @@
+{
+  "name": "Create a short link with Zulink",
+  "nodes": [
+    {
+      "id": "3f0f6c52-6a55-4c53-9a0e-0d5b8a1c1a01",
+      "name": "When clicking Execute workflow",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [0, 0],
+      "parameters": {}
+    },
+    {
+      "id": "3f0f6c52-6a55-4c53-9a0e-0d5b8a1c1a02",
+      "name": "New post",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [220, 0],
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "title",
+              "name": "title",
+              "type": "string",
+              "value": "Our Spring Sale 2027"
+            },
+            {
+              "id": "link",
+              "name": "link",
+              "type": "string",
+              "value": "https://example.com/blog/spring-sale"
+            }
+          ]
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "3f0f6c52-6a55-4c53-9a0e-0d5b8a1c1a03",
+      "name": "Create short link",
+      "type": "n8n-nodes-zulink.zulink",
+      "typeVersion": 1,
+      "position": [440, 0],
+      "parameters": {
+        "resource": "link",
+        "operation": "create",
+        "domain": {
+          "__rl": true,
+          "mode": "hostname",
+          "value": "go.example.com"
+        },
+        "slug": "={{ $json.title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') }}",
+        "destination": "={{ $json.link }}",
+        "additionalFields": {
+          "tags": "blog",
+          "utmSource": "n8n",
+          "utmCampaign": "blog"
+        }
+      }
+    }
+  ],
+  "connections": {
+    "When clicking Execute workflow": {
+      "main": [[{ "node": "New post", "type": "main", "index": 0 }]]
+    },
+    "New post": {
+      "main": [[{ "node": "Create short link", "type": "main", "index": 0 }]]
+    }
+  },
+  "settings": { "executionOrder": "v1" }
+}

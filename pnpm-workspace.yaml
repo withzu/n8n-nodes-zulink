@@ -1,0 +1,7 @@
+# Native build scripts of transitive dev dependencies (pulled in by
+# @n8n/node-cli) are not needed to build, lint or publish this package.
+allowBuilds:
+  cpu-features: false
+  eslint-plugin-n8n-nodes-base: false
+  isolated-vm: false
+  ssh2: false

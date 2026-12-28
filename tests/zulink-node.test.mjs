@@ -26,10 +26,14 @@ const operationsOf = (resource) =>
 const withParameter = (value) => ({ getNodeParameter: () => value });
 
 describe("Zulink node", () => {
-  it("routes every operation of every resource to a request", () => {
+  it("routes every operation of every resource to a request or a method", () => {
     for (const { value } of property("resource").options) {
-      for (const { name, routing } of operationsOf(value)) {
-        assert.ok(routing.request.url, `${value}: ${name}`);
+      for (const operation of operationsOf(value)) {
+        const isCustom = node.customOperations[value]?.[operation.value];
+        assert.ok(
+          isCustom || operation.routing.request.url,
+          `${value}: ${operation.name}`,
+        );
       }
     }
   });
@@ -52,6 +56,17 @@ describe("Zulink node", () => {
     const { qs } = routing.operations.pagination.properties.request;
     assert.equal(qs.query, "={{ $request.qs.query }}");
     assert.equal(qs.filters, "={{ $request.qs.filters }}");
+  });
+
+  it("has a search for every list it offers", () => {
+    const locators = properties.filter(
+      ({ type }) => type === "resourceLocator",
+    );
+    assert.ok(locators.length > 0);
+    for (const { name, modes } of locators) {
+      const { searchListMethod } = modes[0].typeOptions;
+      assert.ok(node.methods.listSearch[searchListMethod], name);
+    }
   });
 });
 

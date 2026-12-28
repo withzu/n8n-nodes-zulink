@@ -21,7 +21,7 @@ const slugField: Omit<INodeProperties, "displayOptions" | "required"> = {
   type: "string",
   default: "",
   description:
-    "Path under the domain: lowercase letters, digits and dashes. Empty is the domain root, or a random slug on the shared Zulink domain.",
+    "Case-sensitive path under the domain, for example spring-sale. Empty is the domain root, or a random slug on the shared Zulink domain.",
   routing: bodyField("slug"),
 };
 

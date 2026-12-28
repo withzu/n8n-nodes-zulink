@@ -1,7 +1,7 @@
 # Zulink for n8n
 
-**Create branded short links, connect domains and pull click analytics in your
-n8n workflows.**
+**Create branded short links and bio pages, connect domains and pull click
+analytics in your n8n workflows.**
 
 [Zulink](https://zulink.co) is the link management platform for branded short
 links on your own domain: redirects by country and device, A/B tests, links
@@ -19,6 +19,10 @@ automatically.
   branded links in one run.
 - **Weekly click reports.** Read the project's analytics on a schedule and post
   the numbers to Slack or email.
+- **A bio page that is always up to date.** Add a button for every new video,
+  episode or article, without touching the buttons already there.
+- **React to new links.** The Zulink Trigger starts a workflow when someone on
+  your team creates a short link, for example to announce it in Slack.
 - **Smart redirects without code.** Send iPhone users to the App Store,
   Android users to Google Play and every country to its own shop.
 - **AI agents that manage links.** The node works as a tool for n8n's AI
@@ -42,15 +46,22 @@ In n8n, open **Settings → Community Nodes → Install**, enter
 | Resource | Operations                                                             |
 | -------- | ---------------------------------------------------------------------- |
 | Link     | Create, Get, Get Many (with Return All), Update, Delete, Get Analytics |
-| Domain   | Add, Get, Get Many, Remove                                             |
-| Project  | Get (token, role, permissions, plan), Get Analytics                    |
+| Bio Page | Create, Get, Get Many, Update, Delete, Add Button, Get Analytics       |
+| Domain   | Add, Get, Get Many                                                     |
+| Project  | Get Analytics                                                          |
+
+Links, bio pages and domains are picked from a searchable list or named by ID.
+
+The **Zulink Trigger** node starts a workflow for every new link, optionally
+only for one domain or tag. It checks for new links on the schedule you set; the
+first check after activation marks the starting point and reports nothing.
 
 When you create a link, you pick one of your verified domains from a list or
 write its hostname, for example `go.example.com`. Create and Update cover every
 link setting Zulink offers:
 
 - [Geo and device targeting](https://zulink.co/features/geo-targeting) and
-  [A/B tests](https://zulink.co/features/ab-testing), as JSON
+  [A/B tests](https://zulink.co/features/ab-testing), as a form or as JSON
 - [Open in app](https://zulink.co/features/open-in-app) for YouTube and other
   apps
 - [Password protection, country allowlists and bot blocking](https://zulink.co/features/link-firewall)
@@ -59,9 +70,10 @@ link setting Zulink offers:
   templates
 - UTM parameters, tags, notes and expiry dates
 
-**Remove Settings** on Update takes a password, expiry date or click limit off
-a link again. **Filters** on Get Many narrow the result by domain, tags, expiry
-date and settings, for example all links tagged `sale` that expire this week.
+**Remove Settings** on Update takes settings such as a password, expiry date,
+targeting or A/B test off a link again. **Filters** on Get Many narrow the
+result by domain, tags, expiry date and settings, for example all links tagged
+`sale` that expire this week.
 
 Features outside the project's plan fail with a clear `plan_required` error.
 Each token can send 240 requests and 60 changes per minute.
@@ -97,8 +109,8 @@ pnpm run build
 pnpm test       # checks the build
 ```
 
-The node is declarative and has no runtime dependencies, as n8n requires for
-verified community nodes. Do not run the linter with `--fix` unchecked: it
+The node is declarative wherever one request is enough and has no runtime
+dependencies, as n8n requires for verified community nodes. Do not run the linter with `--fix` unchecked: it
 rewrites the `url` keys of JSON examples in descriptions to `URL`.
 
 To release, run `pnpm run release` on `main`. It asks for the version, tags it

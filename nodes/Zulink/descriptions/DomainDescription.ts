@@ -1,6 +1,7 @@
 import type { INodeProperties } from "n8n-workflow";
 
-import { confirmDeletion, unwrapData } from "./shared";
+import { domainIdLocator } from "./LocatorFields";
+import { unwrapData } from "./shared";
 
 const domainPath = "=/domains/{{ $parameter.domainId }}";
 
@@ -26,6 +27,7 @@ export const domainOperations: INodeProperties = {
       name: "Get",
       value: "get",
       action: "Get a domain",
+      description: "Its verification status and DNS records",
       routing: {
         request: { method: "GET", url: domainPath },
         output: { postReceive: unwrapData },
@@ -40,27 +42,15 @@ export const domainOperations: INodeProperties = {
         output: { postReceive: unwrapData },
       },
     },
-    {
-      name: "Remove",
-      value: "delete",
-      action: "Remove a domain",
-      routing: {
-        request: { method: "DELETE", url: domainPath },
-        output: { postReceive: confirmDeletion },
-      },
-    },
   ],
 };
 
 export const domainFields: INodeProperties[] = [
   {
-    displayName: "Domain ID",
-    name: "domainId",
-    type: "string",
+    ...domainIdLocator,
     required: true,
-    default: "",
     displayOptions: {
-      show: { resource: ["domain"], operation: ["get", "delete"] },
+      show: { resource: ["domain"], operation: ["get"] },
     },
   },
   {

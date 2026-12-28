@@ -2,6 +2,7 @@ import type { INodeProperties } from "n8n-workflow";
 
 import { linkAppFields } from "./LinkAppFields";
 import { linkRuleFields } from "./LinkRuleFields";
+import { linkSplitFields } from "./LinkSplitFields";
 import { bodyField } from "./shared";
 
 const utmFields: INodeProperties[] = [
@@ -105,5 +106,6 @@ export const linkOptionalFields: INodeProperties[] = [
   ...linkAppFields,
   ...utmFields,
   ...advancedFields,
+  ...linkSplitFields,
   ...linkRuleFields,
 ];

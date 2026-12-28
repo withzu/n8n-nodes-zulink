@@ -1,7 +1,7 @@
 {
   "name": "n8n-nodes-zulink",
   "version": "0.1.2",
-  "description": "n8n community node for Zulink: create branded short links, connect domains and read cookieless link analytics in your workflows.",
+  "description": "n8n community node for Zulink: create branded short links and bio pages, connect domains and read cookieless link analytics in your workflows.",
   "license": "MIT",
   "homepage": "https://zulink.co",
   "author": {
@@ -48,7 +48,8 @@
       "dist/credentials/ZulinkApi.credentials.js"
     ],
     "nodes": [
-      "dist/nodes/Zulink/Zulink.node.js"
+      "dist/nodes/Zulink/Zulink.node.js",
+      "dist/nodes/Zulink/ZulinkTrigger.node.js"
     ]
   },
   "devDependencies": {

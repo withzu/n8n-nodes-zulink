@@ -1,6 +1,7 @@
 import type { INodeProperties } from "n8n-workflow";
 
 import { linkFilterFields } from "./LinkFilterFields";
+import { linkLocator } from "./LocatorFields";
 import { confirmDeletion, unwrapData } from "./shared";
 
 const showFor = (operation: string[]) => ({
@@ -48,6 +49,7 @@ export const linkOperations: INodeProperties = {
       name: "Get Analytics",
       value: "getAnalytics",
       action: "Get the daily clicks of a link",
+      description: "Total and clicks per day of the last 15 days, oldest first",
       routing: {
         request: {
           method: "GET",
@@ -98,11 +100,8 @@ export const linkOperations: INodeProperties = {
 
 export const linkFields: INodeProperties[] = [
   {
-    displayName: "Link ID",
-    name: "linkId",
-    type: "string",
+    ...linkLocator,
     required: true,
-    default: "",
     displayOptions: showFor(["delete", "get", "getAnalytics", "update"]),
   },
   {

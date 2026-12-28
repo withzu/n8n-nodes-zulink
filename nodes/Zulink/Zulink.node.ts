@@ -5,6 +5,10 @@ import {
 } from "n8n-workflow";
 
 import {
+  bioPageFields,
+  bioPageOperations,
+} from "./descriptions/BioPageDescription";
+import {
   domainFields,
   domainOperations,
 } from "./descriptions/DomainDescription";
@@ -14,14 +18,21 @@ import {
   projectFields,
   projectOperations,
 } from "./descriptions/ProjectDescription";
-import { searchDomains } from "./methods/searchDomains";
+import { addBioPageButton } from "./methods/addBioPageButton";
+import { searchBioPages } from "./methods/searchBioPages";
+import { searchDomainIds, searchDomains } from "./methods/searchDomains";
+import { searchLinks } from "./methods/searchLinks";
 
 /**
- * Declarative node over the Zulink REST API. The credential's token is bound
+ * Mostly declarative node over the Zulink REST API. The credential's token is bound
  * to one project, so no operation asks for a project.
  */
 export class Zulink implements INodeType {
-  methods = { listSearch: { searchDomains } };
+  methods = {
+    listSearch: { searchBioPages, searchDomainIds, searchDomains, searchLinks },
+  };
+
+  customOperations = { bioPage: { addButton: addBioPageButton } };
 
   description: INodeTypeDescription = {
     displayName: "Zulink",
@@ -31,7 +42,7 @@ export class Zulink implements INodeType {
     version: 1,
     subtitle: '={{ $parameter["operation"] + ": " + $parameter["resource"] }}',
     description:
-      "Create and manage short links, domains and analytics in Zulink",
+      "Create and manage short links, bio pages, domains and analytics in Zulink",
     defaults: { name: "Zulink" },
     usableAsTool: true,
     inputs: [NodeConnectionTypes.Main],
@@ -52,6 +63,7 @@ export class Zulink implements INodeType {
         noDataExpression: true,
         default: "link",
         options: [
+          { name: "Bio Page", value: "bioPage" },
           { name: "Domain", value: "domain" },
           { name: "Link", value: "link" },
           { name: "Project", value: "project" },
@@ -60,6 +72,8 @@ export class Zulink implements INodeType {
       linkOperations,
       ...linkFields,
       ...linkWriteFields,
+      bioPageOperations,
+      ...bioPageFields,
       domainOperations,
       ...domainFields,
       projectOperations,

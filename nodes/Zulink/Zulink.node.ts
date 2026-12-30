@@ -39,7 +39,8 @@ export class Zulink implements INodeType {
     name: "zulink",
     icon: "file:zulink.svg",
     group: ["transform"],
-    version: 1,
+    version: [1, 2],
+    defaultVersion: 2,
     subtitle: '={{ $parameter["operation"] + ": " + $parameter["resource"] }}',
     description:
       "Create and manage short links, bio pages, domains and analytics in Zulink",
@@ -74,9 +75,9 @@ export class Zulink implements INodeType {
       ...linkWriteFields,
       bioPageOperations,
       ...bioPageFields,
-      domainOperations,
+      ...domainOperations,
       ...domainFields,
-      projectOperations,
+      ...projectOperations,
       ...projectFields,
     ],
   };

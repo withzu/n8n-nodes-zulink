@@ -17,18 +17,27 @@ const {
 const node = new Zulink();
 const { properties } = node.description;
 const property = (name) => properties.find((entry) => entry.name === name);
-const operationsOf = (resource) =>
-  properties.find(
-    (entry) =>
-      entry.name === "operation" &&
-      entry.displayOptions.show.resource.includes(resource),
-  ).options;
+const operationProperty = (resource, version) =>
+  properties.find(({ name, displayOptions }) => {
+    if (name !== "operation") return false;
+    const { show } = displayOptions;
+    const [shown] = show["@version"] ?? [version];
+    return (
+      show.resource.includes(resource) &&
+      (shown === version || version >= shown._cnd?.gte)
+    );
+  });
+const operationsOf = (resource, version = 2) =>
+  operationProperty(resource, version).options;
 const withParameter = (value) => ({ getNodeParameter: () => value });
 
 describe("Zulink node", () => {
   it("routes every operation of every resource to a request or a method", () => {
     for (const { value } of property("resource").options) {
-      for (const operation of operationsOf(value)) {
+      for (const operation of [
+        ...operationsOf(value, 1),
+        ...operationsOf(value, 2),
+      ]) {
         const isCustom = node.customOperations[value]?.[operation.value];
         assert.ok(
           isCustom || operation.routing.request.url,
@@ -36,6 +45,19 @@ describe("Zulink node", () => {
         );
       }
     }
+  });
+
+  it("keeps the operations of version 1 for existing workflows", () => {
+    const values = (resource, version) =>
+      operationsOf(resource, version).map(({ value }) => value);
+    assert.deepEqual(node.description.version, [1, 2]);
+    assert.equal(node.description.defaultVersion, 2);
+    assert.ok(values("domain", 1).includes("delete"));
+    assert.ok(!values("domain", 2).includes("delete"));
+    assert.deepEqual(values("project", 1), ["get", "getAnalytics"]);
+    assert.deepEqual(values("project", 2), ["getAnalytics"]);
+    // Defaults are not saved, so changing one would change old workflows.
+    assert.equal(operationProperty("project", 1).default, "get");
   });
 
   it("offers exactly the analytics ranges of the API", () => {

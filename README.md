@@ -52,6 +52,9 @@ In n8n, open **Settings → Community Nodes → Install**, enter
 
 Links, bio pages and domains are picked from a searchable list or named by ID.
 
+Workflows built with version 1 of the node keep running unchanged, including
+**Domain: Remove** and **Project: Get**, which version 2 no longer offers.
+
 The **Zulink Trigger** node starts a workflow for every new link, optionally
 only for one domain or tag. It checks for new links on the schedule you set; the
 first check after activation marks the starting point and reports nothing.

@@ -204,8 +204,8 @@ importers:
         specifier: 5.9.3
         version: 5.9.3
       zulink:
-        specifier: 0.1.2
-        version: 0.1.2
+        specifier: 0.2.0
+        version: 0.2.0
 
 packages:
 
@@ -3384,8 +3384,8 @@ packages:
   zod@4.6.7:
     resolution: {integrity: sha512-g8W2D2kU6a8untc053fX1uVBKzM7yqAxW/3zwk83+6RyF2+SKOuV+c0wBDhUwzV1PaGapmZH+rmcUzPf+3CGwg==}
 
-  zulink@0.1.2:
-    resolution: {integrity: sha512-5cByg9DOZnUKXj/cinsdOQe2bq9zMIk0LHaMGPndpSYrbYAG6YIxUV2SsszPgtHlwm586HSKN5Zlfo8PUxqAmw==}
+  zulink@0.2.0:
+    resolution: {integrity: sha512-BcHUNuQmm0HqZYCfCZzESRgwSlcJII7JpBEth5hZVU5tIN6eZjqE0Emk/x3l5+AQNnxelZ9+1gm1oFZjwjo6yg==}
     engines: {node: '>=20'}
 
 snapshots:
@@ -6818,4 +6818,4 @@ snapshots:
 
   zod@4.6.7: {}
 
-  zulink@0.1.2: {}
+  zulink@0.2.0: {}

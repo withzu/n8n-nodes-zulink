@@ -58,7 +58,7 @@
     "n8n-workflow": "3.7.3",
     "prettier": "3.10.3",
     "release-it": "21.3.0",
-    "typescript": "5.9.3",
+    "typescript": "7.1.2",
     "zulink": "0.2.0"
   },
   "peerDependencies": {
